@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Mei Mei 🎉</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow-x: hidden;
+    }
+    #noBtn { transition: all 0.2s ease; position: absolute; }
+    .btn-wrap { position: relative; height: 100px; width: 100%; display: flex; justify-content: center; align-items: center; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4">
+  <div class="bg-white shadow-2xl rounded-3xl p-6 sm:p-8 max-w-md w-full text-center">
+    
+    <h1 id="headerText" class="text-3xl sm:text-4xl font-extrabold text-pink-500 mb-4">🎂 For Mei Mei! 🎂</h1>
+    
+    <div id="timer" class="text-2xl font-mono font-bold text-gray-700 bg-pink-50 rounded-lg py-2 mb-6">
+      Loading...
+    </div>
+
+    <p id="mainText" class="text-base sm:text-lg text-gray-700 mb-6">
+      Are you ready for your birthday surprise? 
+    </p>
+
+    <div class="btn-wrap" id="buttonArea">
+      <button id="yesBtn" onclick="celebrate()" class="px-8 py-3 bg-pink-500 text-white rounded-xl shadow-lg hover:bg-pink-600 transition font-bold z-50">
+        YES! 💖
+      </button>
+      <button id="noBtn" class="px-6 py-3 bg-gray-400 text-white rounded-xl shadow ml-4 font-bold">
+        No 💀
+      </button>
+    </div>
+
+    <div id="surprise" class="mt-4 hidden animate-bounce">
+        <p class="text-lg sm:text-xl font-semibold text-purple-600">
+            To the best person ever—hope your day is as amazing as you are! 🥳🎁
+        </p>
+        <p class="mt-4 text-pink-500 font-bold italic">
+            "With lots of love..snotty nose panda." 🐼❤️
+        </p>
+    </div>
+  </div>
+
+  <script>
+    // Set Birthday to Feb 22, 2026
+    const bday = new Date(2026, 1, 22, 0, 0, 0).getTime();
+    const noBtn = document.getElementById('noBtn');
+    const timerDisplay = document.getElementById('timer');
+
+    // Timer Logic
+    const interval = setInterval(() => {
+        const now = new Date().getTime();
+        const diff = bday - now;
+        if (diff < 0) {
+            clearInterval(interval);
+            timerDisplay.innerHTML = "IT'S YOUR DAY! 🥳";
+        } else {
+            const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+            const s = Math.floor((diff % (1000*60)) / 1000);
+            timerDisplay.innerHTML = `${h}h ${m}m ${s}s`;
+        }
+    }, 1000);
+
+    // The Runaway Button Logic
+    noBtn.addEventListener('mouseover', () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+        noBtn.style.position = 'fixed';
+    });
+
+    function celebrate() {
+      // Hide buttons and timer
+      document.getElementById('buttonArea').classList.add('hidden');
+      document.getElementById('timer').classList.add('hidden');
+      document.getElementById('mainText').classList.add('hidden');
+      
+      // Show surprise
+      document.getElementById('surprise').classList.remove('hidden');
+      document.getElementById('headerText').innerText = "HAPPY BIRTHDAY! 🎉";
+
+      // Confetti Explosions
+      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+      setTimeout(() => {
+        confetti({ particleCount: 100, spread: 120, origin: { x: 0.1 } });
+        confetti({ particleCount: 100, spread: 120, origin: { x: 0.9 } });
+      }, 300);
+    }
+  </script>
+</body>
+</html>
